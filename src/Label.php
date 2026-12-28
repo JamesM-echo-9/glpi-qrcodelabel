@@ -30,7 +30,7 @@ use Session;
  */
 class Label extends CommonDBTM {
 
-   static $rightname = 'plugin_qrcodelabel_label';
+   static string $rightname = 'plugin_qrcodelabel_label';
 
    /** Maximum number of copies per asset (PDF sheet). */
    public const MAX_COPIES = 50;

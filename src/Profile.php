@@ -19,7 +19,7 @@ use Session;
 
 class Profile extends CommonGLPI {
 
-   static $rightname = "profile";
+   static string $rightname = "profile";
 
    static function getTypeName($nb = 0) {
       return __('QR Code Label', 'qrcodelabel');

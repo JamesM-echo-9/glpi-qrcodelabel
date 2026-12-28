@@ -44,7 +44,7 @@ define("PLUGIN_QRCODELABEL_VERSION", "1.5.1");
 // Minimal GLPI version, inclusive
 define('PLUGIN_QRCODELABEL_MIN_GLPI', '10.0.0');
 // Maximum GLPI version, exclusive
-define('PLUGIN_QRCODELABEL_MAX_GLPI', '11.0.99');
+define('PLUGIN_QRCODELABEL_MAX_GLPI', '12.0.99');
 
 /**
  * Native GLPI asset types supported for label generation.
@@ -131,7 +131,10 @@ function plugin_qrcodelabel_is_supported_itemtype($itemtype): bool {
 function plugin_init_qrcodelabel() {
    global $PLUGIN_HOOKS;
 
-   $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['qrcodelabel'] = true;
+   // GLPI 12 removed Hooks::CSRF_COMPLIANT (CSRF tokens no longer used); keep it only where the constant exists.
+   if (defined(Hooks::class . '::CSRF_COMPLIANT')) {
+      $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['qrcodelabel'] = true;
+   }
 
    // Register the Profile tab so admins can grant rights per profile.
    // Plugin::registerClass() exists on both GLPI 10 and 11 (it delegates to
