@@ -21,7 +21,7 @@ class Config extends CommonDBTM {
 
    static $table = 'glpi_plugin_qrcodelabel_configs';
 
-   static $rightname = 'plugin_qrcodelabel_config';
+   static string $rightname = 'plugin_qrcodelabel_config';
 
    /** HTML-escape for output in attributes and text nodes. */
    private static function e($value): string {
